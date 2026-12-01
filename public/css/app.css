@@ -1,95 +1,189 @@
+:root {
+    --fundo: #f7f4ee;
+    --superficie: #ffffff;
+    --texto: #1e2421;
+    --texto-suave: #5d6661;
+    --principal: #8a2044;
+    --principal-escuro: #681330;
+    --destaque: #c5892f;
+    --borda: #e4ddd2;
+    --sombra-suave: 0 6px 18px rgba(30, 36, 33, 0.06);
+    --sombra-hover: 0 12px 24px rgba(30, 36, 33, 0.1);
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    font-family: system-ui, -apple-system, sans-serif;
-    line-height: 1.5;
-    color: #222222;
-    background-color: #faf8f5;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--texto);
+    background-color: var(--fundo);
 }
 
 .container,
 .contentor {
-    max-width: 960px;
+    max-width: 980px;
     margin: 0 auto;
-    padding: 0 1rem;
+    padding: 0 1.25rem;
 }
 
+/* cabeçalho e navegação */
 .topo {
-    background-color: #1f2933;
+    background-color: #1b211e;
     color: #ffffff;
-    padding: 0.9rem 0;
+    padding: 1rem 0;
+    border-bottom: 3px solid var(--destaque);
 }
 
 .topo nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 1rem;
 }
 
 .topo .marca {
     color: #ffffff;
+    font-size: 1.2rem;
     font-weight: 700;
     text-decoration: none;
+    letter-spacing: 0.02em;
 }
 
 .topo ul {
     list-style: none;
     display: flex;
-    gap: 1rem;
+    align-items: center;
+    gap: 1.25rem;
     margin: 0;
     padding: 0;
 }
 
 .topo a {
-    color: #e5e7eb;
+    color: #e7eae8;
     text-decoration: none;
+    padding: 0.25rem 0;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.topo a:hover {
+    color: #f3c86e;
 }
 
 .topo a[aria-current="page"] {
-    color: #fbbf24;
+    color: #f3c86e;
     font-weight: 600;
+    border-bottom: 2px solid #f3c86e;
 }
 
+/* conteudo principal */
 main.container {
-    padding-top: 1.5rem;
-    padding-bottom: 2.5rem;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
 }
 
+h1, h2, h3 {
+    margin-top: 0;
+    line-height: 1.25;
+    color: var(--texto);
+}
+
+h1 {
+    font-size: 2.05rem;
+    margin-bottom: 0.65rem;
+}
+
+h2 {
+    font-size: 1.35rem;
+    margin-top: 2.2rem;
+    margin-bottom: 0.9rem;
+}
+
+h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 0.85rem;
+}
+
+a {
+    color: var(--principal);
+}
+
+a:hover {
+    color: var(--principal-escuro);
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--borda);
+    margin: 1.5rem 0;
+}
+
+/* botoes */
 .botao {
     display: inline-block;
-    padding: 0.45rem 0.9rem;
-    background-color: #8a2044;
+    padding: 0.55rem 1.05rem;
+    background-color: var(--principal);
     color: #ffffff;
     text-decoration: none;
-    border-radius: 6px;
+    border-radius: 8px;
+    font-weight: 600;
     font-size: 0.95rem;
+    transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
+.botao:hover {
+    background-color: var(--principal-escuro);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* grelhas e cartoes */
 .grelha,
 .grelha-filtros {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.15rem;
 }
 
 .cartao {
-    background-color: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    padding: 1rem;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 1.15rem;
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
+.cartao:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-hover);
+    border-color: #d6cdc0;
+}
+
+.cartao h3 a {
+    text-decoration: none;
+}
+
+/* etiquetas */
 .etiqueta {
     display: inline-block;
-    font-size: 0.8rem;
-    padding: 0.15rem 0.5rem;
-    border-radius: 4px;
-    background-color: #f3f4f6;
+    font-size: 0.78rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background-color: #f2ede4;
+    color: var(--texto-suave);
     font-weight: 600;
+    margin-right: 0.3rem;
 }
 
 .etiqueta-vegetariano {
@@ -97,40 +191,90 @@ main.container {
     color: #166534;
 }
 
+/* alertas */
 .alerta {
-    padding: 0.85rem 1rem;
-    border-radius: 6px;
+    padding: 0.9rem 1.1rem;
+    border-radius: 8px;
     margin: 1rem 0;
     border-left: 4px solid #6b7280;
-    background-color: #f3f4f6;
+    background-color: var(--superficie);
+    box-shadow: var(--sombra-suave);
 }
 
 .alerta-aviso {
     border-left-color: #d97706;
-    background-color: #fef3c7;
+    background-color: #fffbeb;
 }
 
 .alerta-info {
     border-left-color: #1f6f8b;
-    background-color: #e0f2fe;
+    background-color: #f0f9ff;
 }
 
+/* tabela ementa */
 table {
     width: 100%;
     border-collapse: collapse;
-    background-color: #ffffff;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+}
+
+thead {
+    background-color: #f2ede4;
 }
 
 th,
 td {
     text-align: left;
-    padding: 0.65rem 0.75rem;
-    border-bottom: 1px solid #e5e7eb;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--borda);
 }
 
-.rodape {
-    border-top: 1px solid #e5e7eb;
-    padding: 1.2rem 0;
-    color: #4b5563;
+th {
+    font-weight: 700;
     font-size: 0.9rem;
+    color: var(--texto);
+}
+
+tbody tr:hover {
+    background-color: #faf7f2;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* rodape */
+.rodape {
+    border-top: 1px solid var(--borda);
+    background-color: var(--superficie);
+    padding: 1.3rem 0;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.rodape p {
+    margin: 0;
+}
+
+/* links de filtro na ementa */
+.grelha-filtros p {
+    margin-bottom: 0.45rem;
+}
+
+.grelha-filtros a {
+    color: var(--principal);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.grelha-filtros a:hover {
+    color: var(--principal-escuro);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
