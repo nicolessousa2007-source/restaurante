@@ -19,7 +19,7 @@
     <ul>
         @foreach ($categorias as $categoria)
             <li>
-                <span class="etiqueta-{{ $categoria->slug }}">{{ $categoria->nome }}</span>
+                <a href="{{ route('categorias.show', $categoria) }}"  class="etiqueta-{{ $categoria->slug }}">{{ $categoria->nome }}</a>
                 <span>({{ $categoria->pratos_count }} {{ $categoria->pratos_count === 1 ? 'prato' : 'pratos' }})</span>
             </li>
         @endforeach
